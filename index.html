@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Make A Difference - System Override</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff9d", /* Neon Green for Cyberpunk feel */
+                        "secondary": "#00f0ff", /* Cyan accent */
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#050a0f", /* Deep black/blue */
+                        "surface-dark": "#0f1720",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"],
+                        "mono": ["Space Grotesk", "monospace"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                    backgroundImage: {
+                        'cyber-grid': "linear-gradient(rgba(0, 255, 157, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 157, 0.05) 1px, transparent 1px)"
+                    }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display overflow-x-hidden selection:bg-primary selection:text-black">
+
+    <!-- Loading Screen Overlay -->
+    <div id="loadingOverlay"
+        class="fixed inset-0 z-[9999] bg-[#050a0f] flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="relative w-full max-w-lg px-8 flex flex-col items-center gap-6 z-10">
+            <h2 id="decryptText"
+                class="text-primary text-2xl md:text-4xl font-mono font-bold tracking-[0.2em] text-center animate-pulse drop-shadow-[0_0_10px_#00ff9d]">
+                _
+            </h2>
+            <div
+                class="h-1 w-full bg-slate-800 rounded-full overflow-hidden relative shadow-[0_0_15px_#00ff9d] opacity-80">
+                <div id="loadingProgress"
+                    class="absolute top-0 left-0 h-full bg-gradient-to-r from-primary to-secondary w-0 transition-all duration-75">
+                </div>
+            </div>
+        </div>
+        <div class="absolute inset-0 scanlines opacity-50 pointer-events-none z-20"></div>
+    </div>
+
+    <div class="relative flex min-h-screen w-full flex-col overflow-hidden">
+        <!-- Fixed Background Image (hacker_bg.png) -->
+        <div
+            class="fixed inset-0 z-0 bg-[url('hacker_bg.png')] bg-cover bg-center bg-no-repeat bg-fixed pointer-events-none opacity-50 mix-blend-screen">
+        </div>
+        <div
+            class="fixed inset-0 z-0 bg-gradient-to-b from-[#1a0b2e]/80 via-[#4b1d52]/80 to-[#0f1720]/90 pointer-events-none">
+        </div>
+
+        <!-- Vaporwave Sun -->
+        <div
+            class="fixed bottom-[20%] left-1/2 -translate-x-1/2 w-[60vw] max-w-[500px] aspect-square rounded-full vapor-sun pointer-events-none z-0 blur-[2px]">
+        </div>
+
+        <!-- Synthwave Grid Floor -->
+        <div class="fixed bottom-0 left-0 right-0 h-[40%] retro-grid pointer-events-none z-0"></div>
+
+        <!-- Grain Texture Overlay -->
+        <div class="fixed inset-0 grain-overlay opacity-30 pointer-events-none z-[1]"></div>
+
+        <div
+            class="absolute inset-0 bg-cyber-grid bg-[size:40px_40px] pointer-events-none z-[2] opacity-10 mix-blend-screen">
+        </div>
+        <div
+            class="absolute inset-0 bg-gradient-to-b from-background-dark/80 via-transparent to-background-dark pointer-events-none z-[2]">
+        </div>
+        <!-- Top Navigation -->
+        <header
+            class="relative z-10 flex items-center justify-between whitespace-nowrap border-b border-primary/20 bg-surface-dark/90 backdrop-blur-md px-6 py-4 lg:px-10">
+            <div class="flex items-center gap-4 text-primary">
+                <div class="size-6 flex items-center justify-center animate-pulse">
+                    <span class="material-symbols-outlined text-2xl">terminal</span>
+                </div>
+                <h2 class="text-primary text-lg font-bold tracking-widest">SYSTEM_V1.0</h2>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-8">
+                    <a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium tracking-widest"
+                        href="#">STATUS</a>
+                    <a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium tracking-widest"
+                        href="#">LOGS</a>
+                </div>
+                <button
+                    class="flex items-center justify-center overflow-hidden rounded border border-primary/50 bg-primary/10 hover:bg-primary/20 transition-all h-9 px-4 text-primary text-sm font-bold tracking-widest shadow-[0_0_10px_rgba(0,255,157,0.2)]">
+                    <span class="mr-2 material-symbols-outlined text-base">lock_open</span>
+                    <span>DECRYPT</span>
+                </button>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main
+            class="relative z-10 flex flex-col items-center justify-center w-full max-w-[1200px] mx-auto px-4 py-8 lg:py-12 gap-12">
+            <!-- Hero Section: System Override -->
+            <div class="w-full flex flex-col items-center gap-2 text-center">
+                <div
+                    class="inline-flex items-center gap-2 rounded bg-red-500/10 border border-red-500/30 px-3 py-1 mb-4">
+                    <span class="material-symbols-outlined text-red-500 text-sm">warning</span>
+                    <span class="text-red-500 text-xs font-bold tracking-[0.1em]">SECURITY BREACH DETECTED</span>
+                </div>
+                <h1
+                    class="text-white text-4xl md:text-6xl font-bold leading-tight tracking-tight uppercase shadow-primary drop-shadow-[0_0_5px_rgba(0,255,157,0.5)]">
+                    System Override
+                </h1>
+                <p class="text-secondary text-sm md:text-base font-mono tracking-widest mt-2">
+                    [ HOLD SCREEN TO ACCELERATE ]
+                </p>
+            </div>
+            <!-- Race Track / Game Container -->
+            <div id="gameContainer" class="w-full max-w-4xl relative group transition-opacity duration-1000">
+                <!-- Neon Border Glow -->
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-primary rounded-lg opacity-70 blur group-hover:opacity-100 transition duration-1000 group-hover:duration-200">
+                </div>
+                <div
+                    class="relative bg-surface-dark border border-primary/30 rounded-lg overflow-hidden aspect-video flex flex-col">
+                    <!-- Game HUD -->
+                    <div id="gameHud"
+                        class="absolute top-4 left-4 right-4 flex justify-between items-start z-20 pointer-events-none transition-opacity duration-500">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs text-slate-400 font-mono">SPEED</span>
+                            <span id="speedDisplay" class="text-2xl text-primary font-bold font-mono">0 KM/H</span>
+                        </div>
+                        <div class="bg-black/50 backdrop-blur border border-primary/30 px-3 py-1 rounded">
+                            <span class="text-xs text-secondary font-mono animate-pulse">● RECORDING</span>
+                        </div>
+                    </div>
+                    <!-- Visual Representation of "Game" -->
+                    <div id="gameWrapper"
+                        class="flex-1 relative w-full h-full bg-slate-900 cursor-pointer overflow-hidden leading-none touch-none min-h-[300px]"
+                        style="background-image: radial-gradient(#0d7ff2 1px, transparent 1px); background-size: 20px 20px;">
+                        <canvas id="gameCanvas" class="absolute inset-0 z-10 w-full h-full block"></canvas>
+
+                        <!-- Overlay Text -->
+                        <div id="startOverlay"
+                            class="absolute inset-0 flex flex-col items-center justify-center bg-black/60 z-30 pointer-events-none transition-opacity duration-300">
+                            <h2
+                                class="text-white text-3xl md:text-5xl font-black italic tracking-tighter text-center px-4 drop-shadow-xl border-y-4 border-white py-2 mb-4">
+                                HOLD TO ACCELERATE<br />REACH THE FINISH LINE
+                            </h2>
+                            <span class="material-symbols-outlined text-white text-4xl animate-bounce">touch_app</span>
+                        </div>
+                        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-30 mix-blend-overlay pointer-events-none"
+                            data-alt="Cyberpunk city speed lines blurred background"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJOBCC0eoDHXPMred7UibY9qWPi3JNlL04WQNw4AwL4n1Wn4Ymd_7ioaM7PnP1KcUuIwWiTurAm08LECO_TNVwqCGl7GMmkpQPhq_s7JeBQTz-DtQLVzDCvx7TS-uw1qX2lsvY7rkHsP8n9SkYp33krtMuAeZNQkw3BuPbklfRyUzXcRn-iIgx5X58qBNt0dfP04mmAm9j8CB39sdGRpyzdLbqb1ewzVMD9bQOyoWVOG1enI0ClyLULmdK8k1iSh8XlHac-7szAA');">
+                        </div>
+                    </div>
+                    <!-- Progress Bar (Bottom of game) -->
+                    <div class="h-2 bg-slate-800 w-full relative">
+                        <div id="progressBar"
+                            class="absolute h-full bg-gradient-to-r from-primary to-secondary w-0 shadow-[0_0_10px_#00ff9d] transition-all duration-75">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Access Granted / Reveal Section with Scratch Card -->
+            <div id="revealSection"
+                class="w-full max-w-2xl flex flex-col gap-6 mt-8 hidden opacity-0 transition-opacity duration-1000 relative">
+
+                <!-- Confetti Canvas absolutely positioned over the entire screen for effect -->
+                <canvas id="confettiCanvas"
+                    class="fixed inset-0 z-[100] pointer-events-none opacity-0 transition-opacity duration-1000"></canvas>
+
+                <div class="flex justify-between items-end border-b border-slate-700 pb-2 z-10">
+                    <p class="text-primary text-sm font-bold tracking-[0.2em] glitch-text"
+                        data-text="DECRYPTION PROGRESS">DECRYPTION PROGRESS</p>
+                    <p class="text-white text-base font-mono">100%</p>
+                </div>
+
+                <div
+                    class="relative group cursor-pointer w-full z-10 h-[300px] md:h-[250px] rounded-xl overflow-hidden shadow-[0_0_30px_rgba(0,255,157,0.2)]">
+                    <!-- The Hidden Content (underneath scratch card) -->
+                    <div id="hiddenTicketContent"
+                        class="absolute inset-0 flex flex-col items-center justify-center bg-surface-dark border border-slate-700 rounded-xl p-6 md:p-8 gap-4 opacity-0 transition-opacity duration-1000">
+                        <!-- Glitch Effect Overlay -->
+                        <div
+                            class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 pointer-events-none">
+                        </div>
+
+                        <p class="text-slate-500 text-xs font-mono uppercase tracking-widest">Target Acquired</p>
+                        <h3 class="text-6xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white via-primary to-secondary drop-shadow-[0_0_15px_rgba(0,255,157,0.5)] glitch-text"
+                            data-text="MAR 8">
+                            MAR 8
+                        </h3>
+                        <p class="text-secondary text-sm font-bold tracking-[0.3em] animate-pulse">ACCESS GRANTED</p>
+
+                        <button
+                            class="mt-4 py-3 px-8 bg-primary hover:bg-primary/90 text-background-dark font-bold text-sm tracking-wide rounded shadow-[0_0_15px_rgba(0,255,157,0.4)] transition-transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 z-20 relative">
+                            <span>CLAIM TICKET</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+
+                    <!-- The Scratch Overlay Canvas -->
+                    <canvas id="scratchCanvas"
+                        class="absolute inset-0 z-20 w-full h-full touch-none cursor-crosshair rounded-xl"></canvas>
+                </div>
+            </div>
+            <!-- Huge Text Box (Revealed on Scroll after Scratch) -->
+            <div id="hugeTextBox"
+                class="hidden w-full min-h-screen flex flex-col items-center justify-center opacity-0 duration-1000 z-30 relative px-4 text-center mt-32 mb-16 transition-all transform translate-y-24">
+                <h1 class="text-[10vw] md:text-[8vw] font-black text-transparent bg-clip-text bg-gradient-to-br from-white via-primary to-secondary leading-tight uppercase tracking-tighter drop-shadow-[0_0_30px_rgba(0,255,157,0.5)] glitch-text"
+                    data-text="WHATS ON MARCH 8?">
+                    WHATS ON MARCH 8?
+                </h1>
+            </div>
+
+            <!-- Footer / CTA -->
+            <footer id="groupChatFooter"
+                class="w-full max-w-3xl mb-16 text-center px-4 hidden opacity-0 transition-opacity duration-1000 transform translate-y-12">
+                <div
+                    class="relative p-8 rounded-lg border border-slate-800 bg-surface-dark/80 backdrop-blur-md shadow-[0_0_40px_rgba(0,255,157,0.1)]">
+                    <div class="flex flex-col items-center gap-4">
+                        <div
+                            class="size-12 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 mb-2">
+                            <span class="material-symbols-outlined text-secondary">forum</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white leading-tight">
+                            "Hit the group chat and find out more!"
+                        </h2>
+                        <div class="h-px w-24 bg-gradient-to-r from-transparent via-primary to-transparent my-2"></div>
+                        <p class="text-slate-400 font-mono text-sm uppercase tracking-widest">
+                            YEC Date Reveal // Transmission End
+                        </p>
+                        <div class="flex gap-4 mt-4">
+                            <a class="text-slate-500 hover:text-white transition-colors" href="#">
+                                <span class="material-symbols-outlined">public</span>
+                            </a>
+                            <a class="text-slate-500 hover:text-white transition-colors" href="#">
+                                <span class="material-symbols-outlined">alternate_email</span>
+                            </a>
+                            <a class="text-slate-500 hover:text-white transition-colors" href="#">
+                                <span class="material-symbols-outlined">share</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <!-- Audio Elements -->
+    <audio id="successSound" src="https://actions.google.com/sounds/v1/science_fiction/sci_fi_computer_processing.ogg"
+        preload="auto"></audio>
+
+    <!-- Scripts -->
+    <script src="game.js"></script>
+</body>
+
+</html>
